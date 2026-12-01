@@ -63,6 +63,8 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 
     /**
      * Alias full_name to name for DBML compatibility.
+     *
+     * @return Attribute<string|null, string>
      */
     protected function fullName(): Attribute
     {
@@ -72,47 +74,56 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         );
     }
 
+    /** @return HasMany<Address, $this> */
     public function addresses(): HasMany
     {
         return $this->hasMany(Address::class, 'user_id');
     }
 
+    /** @return HasMany<PickupRequest, $this> */
     public function pickupRequests(): HasMany
     {
         return $this->hasMany(PickupRequest::class, 'requester_id');
     }
 
+    /** @return HasMany<PickupRequest, $this> */
     public function cancelledPickupRequests(): HasMany
     {
         return $this->hasMany(PickupRequest::class, 'cancelled_by');
     }
 
+    /** @return HasMany<TeamMember, $this> */
     public function teamMemberships(): HasMany
     {
         return $this->hasMany(TeamMember::class, 'user_id');
     }
 
+    /** @return BelongsToMany<CollectionTeam, $this> */
     public function collectionTeams(): BelongsToMany
     {
         return $this->belongsToMany(CollectionTeam::class, 'team_members', 'user_id', 'team_id')
             ->withPivot(['id', 'joined_at', 'left_at']);
     }
 
+    /** @return HasMany<PickupAssignment, $this> */
     public function assignedPickups(): HasMany
     {
         return $this->hasMany(PickupAssignment::class, 'assigned_by');
     }
 
+    /** @return HasMany<RequestStatusLog, $this> */
     public function statusLogs(): HasMany
     {
         return $this->hasMany(RequestStatusLog::class, 'changed_by');
     }
 
+    /** @return HasMany<CollectionRecord, $this> */
     public function collectionRecords(): HasMany
     {
         return $this->hasMany(CollectionRecord::class, 'recorded_by');
     }
 
+    /** @return HasMany<Notification, $this> */
     public function pickupNotifications(): HasMany
     {
         return $this->hasMany(Notification::class, 'user_id');

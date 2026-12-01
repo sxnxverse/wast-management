@@ -22,17 +22,20 @@ class CollectionTeam extends Model
         ];
     }
 
+    /** @return HasMany<TeamMember, $this> */
     public function teamMembers(): HasMany
     {
         return $this->hasMany(TeamMember::class, 'team_id');
     }
 
+    /** @return BelongsToMany<User, $this> */
     public function members(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'team_members', 'team_id', 'user_id')
             ->withPivot(['id', 'joined_at', 'left_at']);
     }
 
+    /** @return HasMany<PickupAssignment, $this> */
     public function assignments(): HasMany
     {
         return $this->hasMany(PickupAssignment::class, 'team_id');

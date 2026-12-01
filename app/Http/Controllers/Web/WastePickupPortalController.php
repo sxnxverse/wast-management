@@ -14,6 +14,7 @@ use App\Models\User;
 use App\Models\WasteCategory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
@@ -36,6 +37,7 @@ class WastePickupPortalController extends Controller
 
         return redirect()->to($url);
     }
+
     /**
      * หน้าแรกของระบบ: แสดงหน้าเข้าสู่ระบบรวมหน้าเดียว
      */
@@ -388,10 +390,10 @@ class WastePickupPortalController extends Controller
             if (! $dateRef) {
                 continue;
             }
-            $monthNum = (int) \Illuminate\Support\Carbon::parse($dateRef)->month;
+            $monthNum = (int) Carbon::parse($dateRef)->month;
             if (isset($monthlyStats[$monthNum])) {
                 $monthlyStats[$monthNum]['total_requests']++;
-                $statusVal = $reqItem->status instanceof RequestStatus ? $reqItem->status->value : (string) $reqItem->status;
+                $statusVal = $reqItem->status->value;
                 if ($statusVal === RequestStatus::Completed->value) {
                     $monthlyStats[$monthNum]['completed_requests']++;
                 }
@@ -491,7 +493,7 @@ class WastePickupPortalController extends Controller
         ]);
 
         $user = isset($validated['user_id'])
-            ? User::findOrFail($validated['user_id'])
+            ? User::findOrFail((int) $validated['user_id'])
             : User::where('email', $validated['email'])->firstOrFail();
 
         Auth::login($user);

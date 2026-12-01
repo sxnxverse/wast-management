@@ -29,6 +29,7 @@ class WasteCategory extends Model
         ];
     }
 
+    /** @return HasMany<PickupRequest, $this> */
     public function pickupRequests(): HasMany
     {
         return $this->hasMany(PickupRequest::class, 'category_id');

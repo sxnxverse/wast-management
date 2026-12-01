@@ -9,6 +9,7 @@ use App\Models\RequestStatusLog;
 use App\Services\PickupWorkflowService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -102,11 +103,13 @@ class PickupRequestController extends Controller
             if ($request->hasFile('images')) {
                 foreach ($request->file('images') as $imageFile) {
                     $path = $imageFile->store('pickup-requests/before', 'public');
-                    $pickupRequest->images()->create([
-                        'image_url' => Storage::disk('public')->url($path),
-                        'image_type' => 'before',
-                        'uploaded_at' => now(),
-                    ]);
+                    if ($path !== false) {
+                        $pickupRequest->images()->create([
+                            'image_url' => Storage::disk('public')->url($path),
+                            'image_type' => 'before',
+                            'uploaded_at' => now(),
+                        ]);
+                    }
                 }
             }
 
@@ -204,17 +207,19 @@ class PickupRequestController extends Controller
         DB::transaction(function () use ($request, $pickupRequest, $validated) {
             $wasNeedsInfo = $pickupRequest->status === RequestStatus::NeedsInformation;
 
-            $pickupRequest->fill(collect($validated)->except(['images', 'image_urls', 'note'])->toArray());
+            $pickupRequest->fill(Arr::except($validated, ['images', 'image_urls', 'note']));
             $pickupRequest->save();
 
             if ($request->hasFile('images')) {
                 foreach ($request->file('images') as $imageFile) {
                     $path = $imageFile->store('pickup-requests/before', 'public');
-                    $pickupRequest->images()->create([
-                        'image_url' => Storage::disk('public')->url($path),
-                        'image_type' => 'before',
-                        'uploaded_at' => now(),
-                    ]);
+                    if ($path !== false) {
+                        $pickupRequest->images()->create([
+                            'image_url' => Storage::disk('public')->url($path),
+                            'image_type' => 'before',
+                            'uploaded_at' => now(),
+                        ]);
+                    }
                 }
             }
 

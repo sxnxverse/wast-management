@@ -30,11 +30,13 @@ class Address extends Model
         ];
     }
 
+    /** @return BelongsTo<User, $this> */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
+    /** @return HasMany<PickupRequest, $this> */
     public function pickupRequests(): HasMany
     {
         return $this->hasMany(PickupRequest::class, 'address_id');

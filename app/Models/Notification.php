@@ -31,11 +31,13 @@ class Notification extends Model
         ];
     }
 
+    /** @return BelongsTo<User, $this> */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
+    /** @return BelongsTo<PickupRequest, $this> */
     public function pickupRequest(): BelongsTo
     {
         return $this->belongsTo(PickupRequest::class, 'pickup_request_id');

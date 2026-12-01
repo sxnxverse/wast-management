@@ -37,7 +37,7 @@ class PickupManagementController extends Controller
         }
 
         $totalWeightKg = (float) CollectionRecord::query()->sum('collected_weight_kg');
-        $totalCompleted = $summaryByStatus[RequestStatus::Completed->value] ?? 0;
+        $totalCompleted = $summaryByStatus[RequestStatus::Completed->value];
 
         $byCategory = PickupRequest::query()
             ->join('waste_categories', 'pickup_requests.category_id', '=', 'waste_categories.id')
@@ -282,7 +282,7 @@ class PickupManagementController extends Controller
         ]);
 
         $team = CollectionTeam::with(['members' => fn ($q) => $q->wherePivotNull('left_at')])
-            ->findOrFail($validated['team_id']);
+            ->findOrFail((int) $validated['team_id']);
 
         if (! $team->is_active) {
             return response()->json([

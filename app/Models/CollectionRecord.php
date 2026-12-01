@@ -32,11 +32,13 @@ class CollectionRecord extends Model
         ];
     }
 
+    /** @return BelongsTo<PickupRequest, $this> */
     public function pickupRequest(): BelongsTo
     {
         return $this->belongsTo(PickupRequest::class, 'pickup_request_id');
     }
 
+    /** @return BelongsTo<User, $this> */
     public function recordedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'recorded_by');

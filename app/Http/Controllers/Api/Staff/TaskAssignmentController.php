@@ -131,6 +131,10 @@ class TaskAssignmentController extends Controller
 
         $pickupRequest = $pickupAssignment->pickupRequest;
 
+        if (! $pickupRequest) {
+            return response()->json(['message' => 'ไม่พบคำขอรับขยะที่เชื่อมโยงกับงานนี้'], 404);
+        }
+
         if (in_array($pickupRequest->status, [RequestStatus::Completed, RequestStatus::Cancelled], true)) {
             return response()->json([
                 'message' => 'ไม่สามารถเริ่มงานที่เสร็จสิ้นหรือถูกยกเลิกไปแล้วได้',
@@ -179,6 +183,10 @@ class TaskAssignmentController extends Controller
 
         $pickupRequest = $pickupAssignment->pickupRequest;
 
+        if (! $pickupRequest) {
+            return response()->json(['message' => 'ไม่พบคำขอรับขยะที่เชื่อมโยงกับงานนี้'], 404);
+        }
+
         if ($pickupRequest->status === RequestStatus::Completed) {
             return response()->json([
                 'message' => 'คำขอนี้ถูกบันทึกว่าเก็บเสร็จสิ้นไปแล้ว',
@@ -226,11 +234,13 @@ class TaskAssignmentController extends Controller
             if ($request->hasFile('images')) {
                 foreach ($request->file('images') as $imageFile) {
                     $path = $imageFile->store("pickup-requests/{$imageType}", 'public');
-                    $pickupRequest->images()->create([
-                        'image_url' => Storage::disk('public')->url($path),
-                        'image_type' => $imageType,
-                        'uploaded_at' => $now,
-                    ]);
+                    if ($path !== false) {
+                        $pickupRequest->images()->create([
+                            'image_url' => Storage::disk('public')->url($path),
+                            'image_type' => $imageType,
+                            'uploaded_at' => $now,
+                        ]);
+                    }
                 }
             }
 

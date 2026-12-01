@@ -30,16 +30,19 @@ class PickupAssignment extends Model
         ];
     }
 
+    /** @return BelongsTo<PickupRequest, $this> */
     public function pickupRequest(): BelongsTo
     {
         return $this->belongsTo(PickupRequest::class, 'pickup_request_id');
     }
 
+    /** @return BelongsTo<CollectionTeam, $this> */
     public function team(): BelongsTo
     {
         return $this->belongsTo(CollectionTeam::class, 'team_id');
     }
 
+    /** @return BelongsTo<User, $this> */
     public function assignedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'assigned_by');

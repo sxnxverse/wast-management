@@ -7,6 +7,7 @@
 ---
 
 ## 1. Executive Summary & Goals
+
 - **Objective**: {{SUMMARY_OF_OBJECTIVE}}
 - **Target Audience / Users**: {{TARGET_USERS}}
 - **Success Criteria**: {{SUCCESS_CRITERIA}}
@@ -14,6 +15,7 @@
 ---
 
 ## 2. Technical Stack & Dependencies
+
 - **Programming Language & Version**: {{LANG_VERSION}}
 - **Frameworks & Core Libraries**: {{FRAMEWORKS}}
 - **Database / State Storage**: {{STORAGE}}
@@ -23,6 +25,7 @@
 ---
 
 ## 3. Architecture & Directory Structure
+
 ```text
 {{DIRECTORY_STRUCTURE_TREE}}
 ```
@@ -30,7 +33,9 @@
 ---
 
 ## 4. Detailed Feature Specifications
+
 ### Feature 1: {{FEATURE_NAME}}
+
 - **Description**: {{FEATURE_DESCRIPTION}}
 - **Inputs**: {{INPUT_SPEC}}
 - **Processing Logic**: {{LOGIC_STEPS}}
@@ -40,6 +45,7 @@
 ---
 
 ## 5. Security & Edge Case Handling
+
 - **Authentication & Authorization**: {{AUTH_RULES}}
 - **Rate Limiting & Throttling**: {{RATE_LIMIT}}
 - **Failure Recovery & Timeouts**: {{FAILURE_POLICY}}

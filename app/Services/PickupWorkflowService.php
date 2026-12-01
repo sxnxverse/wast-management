@@ -13,6 +13,8 @@ class PickupWorkflowService
 {
     /**
      * Change the status of a pickup request and record the status log.
+     *
+     * @param  array<string, mixed>  $additionalAttributes
      */
     public function changeStatus(
         PickupRequest $pickupRequest,

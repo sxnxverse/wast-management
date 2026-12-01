@@ -401,7 +401,9 @@
     gap: 8px;
     box-shadow: none;
     cursor: pointer;
-    transition: background-color 150ms ease, border-color 150ms ease;
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease;
 }
 .mb-btn-outline:hover:not(:disabled) {
     background-color: var(--mb-canvas-soft);
@@ -529,7 +531,9 @@
     align-items: center;
     gap: 8px;
     cursor: pointer;
-    transition: background-color 150ms ease, color 150ms ease;
+    transition:
+        background-color 150ms ease,
+        color 150ms ease;
 }
 
 .mb-segmented-item-active {
@@ -627,7 +631,8 @@
 
 /* ─── Flip7 Design System Animations ─── */
 @keyframes flip7CrownBounce {
-    0%, 100% {
+    0%,
+    100% {
         transform: translateY(0) rotate(0deg);
     }
     25% {
@@ -642,7 +647,8 @@
 }
 
 @keyframes flip7BoomPulse {
-    0%, 100% {
+    0%,
+    100% {
         box-shadow: 0 4px 20px rgba(239, 108, 74, 0.3);
     }
     50% {

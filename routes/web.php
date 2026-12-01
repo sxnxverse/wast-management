@@ -28,7 +28,9 @@ Route::redirect('/admin/login', '/login')->name('admin.login');
 // พาทหลังเข้าสู่ระบบ แยกฝั่ง /user/*, /staff/* และ /admin/* ออกจากกัน
 // =========================================================================
 Route::middleware(['auth'])->group(function () {
-    Route::get('dashboard', [WastePickupPortalController::class, 'index'])->name('dashboard');
+    Route::get('dashboard', [WastePickupPortalController::class, 'index'])
+        ->middleware('verified')
+        ->name('dashboard');
 
     // ฝั่ง User (/user/*)
     Route::prefix('user')->group(function () {

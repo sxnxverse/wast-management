@@ -1,26 +1,30 @@
 {
-  "$schema": "https://json.schemastore.org/mcp-servers.json",
-  "project": "{{PROJECT_NAME}}",
-  "lastAudited": "{{TIMESTAMP}}",
-  "mcpServers": {
-    "example-postgres": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-postgres", "postgresql://user:password@localhost:5432/mydb"],
-      "enabled": false,
-      "purpose": "Direct database schema inspection and queries"
+    "$schema": "https://json.schemastore.org/mcp-servers.json",
+    "project": "{{PROJECT_NAME}}",
+    "lastAudited": "{{TIMESTAMP}}",
+    "mcpServers": {
+        "example-postgres": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@modelcontextprotocol/server-postgres",
+                "postgresql://user:password@localhost:5432/mydb"
+            ],
+            "enabled": false,
+            "purpose": "Direct database schema inspection and queries"
+        },
+        "example-filesystem": {
+            "command": "npx",
+            "args": ["-y", "@modelcontextprotocol/server-filesystem", "./src"],
+            "enabled": false,
+            "purpose": "Granular file system access for code inspection"
+        },
+        "example-playwright": {
+            "command": "npx",
+            "args": ["-y", "@automatalabs/mcp-server-playwright"],
+            "enabled": false,
+            "purpose": "Browser testing and web interaction"
+        }
     },
-    "example-filesystem": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-filesystem", "./src"],
-      "enabled": false,
-      "purpose": "Granular file system access for code inspection"
-    },
-    "example-playwright": {
-      "command": "npx",
-      "args": ["-y", "@automatalabs/mcp-server-playwright"],
-      "enabled": false,
-      "purpose": "Browser testing and web interaction"
-    }
-  },
-  "recommendedTools": []
+    "recommendedTools": []
 }

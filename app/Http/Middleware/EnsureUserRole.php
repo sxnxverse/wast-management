@@ -29,7 +29,7 @@ class EnsureUserRole
             ], 403);
         }
 
-        $userRole = $user->role->value ?? (string) $user->role;
+        $userRole = $user->role->value;
 
         if (! in_array($userRole, $roles, true)) {
             return response()->json([

@@ -1,10 +1,13 @@
 # JEV-Style Deep Inquiry & Elicitation Skill (v1.1.0)
+
 > **ทักษะ AI ซักถามเจาะลึก อ้างอิง Official Docs สดตามวันที่เครื่องผู้ใช้ ดึงขุมพลัง MCP บันทึกบริบทโปรเจกต์ และเตรียมความพร้อมก่อนลงมือทำ**
 
 ---
 
 ## 🎯 วัตถุประสงค์ (Purpose)
+
 Skill นี้ถูกออกแบบมาเพื่อให้ AI ทุกตัว (Claude, ChatGPT/OpenAI, Gemini, Cursor, Copilot, Windsurf, DeepSeek ฯลฯ) ทำงานด้วยมาตรฐานเดียวกัน:
+
 1. **ถามเจาะลึกระดับ Atomic (In-depth Atomic Questioning)**: แตกประเด็นเป็นคำถามย่อยที่ชัดเจน ไม่ถามเหวี่ยงแห เพื่อเค้นความต้องการที่แท้จริง
 2. **อ้างอิงวันที่ปัจจุบันของเครื่องผู้ใช้ (System Date Anchor)**: AI จะอ้างอิงวันที่และปีปัจจุบันของเครื่องผู้ใช้เป็นหลัก ไม่ใช้ Memory เก่าที่หลงยุค
 3. **อ่าน Official Docs จากเว็บทางการ (Zero-Hallucination via Live Web Docs)**: บังคับให้อ่าน Document และ Release Notes จากเว็บ Offical ของเครื่องมือนั้นๆ ห้ามคาดเดา Syntax หรือ API เอง
@@ -48,12 +51,15 @@ flowchart TD
 ## 🛠️ วิธีติดตั้งและใช้งานกับ AI แต่ละแพลตฟอร์ม
 
 ### 1. ใช้กับ Claude Code / Agentic MCP
+
 นำไฟล์ [`SKILL.md`](file:///C:/Users/Administrator/Desktop/skill/SKILL.md) ไปวางใน `.claude/skills/` หรือเรียกใช้เป็น Global Skill
 
 ### 2. ใช้กับ Cursor / Windsurf
+
 คัดลอกเนื้อหาจาก [`rules_cursor_windsurf.md`](file:///C:/Users/Administrator/Desktop/skill/rules_cursor_windsurf.md) ไปใส่ในไฟล์ `.cursorrules` หรือ `.windsurfrules` ของโปรเจกต์
 
 ### 3. ใช้กับ ChatGPT / Claude Web / Gemini Web / Custom GPTs
+
 คัดลอกข้อความใน [`system_prompt.md`](file:///C:/Users/Administrator/Desktop/skill/system_prompt.md) ไปวางใน System Instructions หรือ Custom GPT instructions
 
 ---
@@ -61,11 +67,15 @@ flowchart TD
 ## ⚡ สคริปต์เริ่มต้นโปรเจกต์อัตโนมัติ
 
 เพียงรันคำสั่งใน PowerShell:
+
 ```powershell
 powershell -ExecutionPolicy Bypass -File "C:\Users\Administrator\Desktop\skill\init_project_context.ps1" -TargetDir "C:\path\to\your-project"
 ```
+
 หรือ Python:
+
 ```bash
 python "C:\Users\Administrator\Desktop\skill\init_project_context.py" "C:\path\to\your-project"
 ```
+
 โฟลเดอร์ `.project-context/` พร้อมเทมเพลต Official Docs, MCP Servers, และ Readiness Checklist จะถูกสร้างขึ้นทันที
