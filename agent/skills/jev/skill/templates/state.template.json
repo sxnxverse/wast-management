@@ -1,0 +1,17 @@
+{
+  "projectName": "{{PROJECT_NAME}}",
+  "iteration": 1,
+  "readinessScore": 0,
+  "status": "ELICITING",
+  "lastUpdated": "{{TIMESTAMP}}",
+  "confirmedSpecs": {
+    "scope": null,
+    "techStack": null,
+    "dataContracts": null,
+    "security": null,
+    "architecture": null
+  },
+  "openQuestions": [],
+  "researchNotes": [],
+  "readyToExecute": false
+}

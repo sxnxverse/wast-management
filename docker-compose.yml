@@ -1,0 +1,29 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ising
+      MYSQL_DATABASE: waste_pickup_db
+      MYSQL_USER: ising
+      MYSQL_PASSWORD: ising
+      TZ: Asia/Bangkok
+    ports:
+      - '3307:3306'
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ['CMD-SHELL', 'mysqladmin ping -h localhost -u root -pising']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - waste-pickup-network
+
+networks:
+  waste-pickup-network:
+    driver: bridge
+
+volumes:
+  mysql_data:

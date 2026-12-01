@@ -1,0 +1,17 @@
+﻿{
+  "projectName": "skill",
+  "iteration": 1,
+  "readinessScore": 0,
+  "status": "ELICITING",
+  "lastUpdated": "2026-11-10T09:14:03.7615069+07:00",
+  "confirmedSpecs": {
+    "scope": null,
+    "techStack": null,
+    "dataContracts": null,
+    "security": null,
+    "architecture": null
+  },
+  "openQuestions": [],
+  "researchNotes": [],
+  "readyToExecute": false
+}
